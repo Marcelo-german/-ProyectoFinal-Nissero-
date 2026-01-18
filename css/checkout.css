@@ -1,0 +1,222 @@
+/* ==========================================
+   RESET BÁSICO
+========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==========================================
+   BODY
+========================================== */
+body {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.75),
+            rgba(15, 23, 42, 0.75)),
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+}
+/* ==========================================
+   CONTENEDOR PRINCIPAL
+========================================== */
+
+.checkout-container {
+    width: 100%;
+    max-width: 520px;
+
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    padding: 32px;
+    border-radius: 18px;
+
+    box-shadow:
+        0 30px 60px rgba(243, 241, 241, 0.45),
+        inset 0 1px 0 rgba(218, 211, 211, 0.08);
+
+    animation: fadeUp 0.8s ease;
+}
+
+/* ==========================================
+   TÍTULOS
+========================================== */
+.checkout-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 26px;
+    color: #e9eaec;
+}
+
+.checkout-container h2 {
+    margin: 22px 0 12px;
+    font-size: 18px;
+    color: #f0f1f2;
+}
+
+.checkout-container h3 {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #1e293b;
+
+}
+
+/* ==========================================
+   RESUMEN DE COMPRA
+========================================== */
+#resumenCompra {
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 25px;
+}
+
+#resumenCompra p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #02162a;
+}
+
+#resumenCompra h3 {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 12px;
+    margin-top: 15px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #091628;
+}
+
+/* ==========================================
+   FORMULARIO
+========================================== */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Inputs generales */
+form input[type="text"],
+form input[type="email"] {
+    padding: 11px 12px;
+    margin-bottom: 14px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+/* Radios */
+form label {
+    font-size: 14px;
+    color: #eaedf0;
+    margin-bottom: 8px;
+    cursor: pointer;
+}
+
+form input[type="radio"] {
+    margin-right: 6px;
+}
+
+/* ==========================================
+   SECCIONES DE PAGO
+========================================== */
+.pago-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+/* -------- TARJETA -------- */
+.pago-tarjeta {
+    border-left: 6px solid #1e3a8a;
+    background: linear-gradient(135deg, #eef2ff, #ffffff);
+}
+
+.pago-tarjeta h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+/* -------- TRANSFERENCIA -------- */
+.pago-transferencia {
+    border-left: 6px solid #166534;
+    background: linear-gradient(135deg, #ecfdf5, #ffffff);
+}
+
+.pago-transferencia h3 {
+    color: #166534;
+    margin-bottom: 8px;
+}
+
+.pago-transferencia p {
+    font-size: 14px;
+    color: #065f46;
+    margin-bottom: 6px;
+}
+
+/* Inputs dentro de pago */
+.pago-box input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+}
+
+/* Fila tarjeta */
+.tarjeta-row {
+    display: flex;
+    gap: 10px;
+}
+
+.tarjeta-row input {
+    flex: 1;
+}
+
+/* ==========================================
+   BOTÓN CONFIRMAR
+========================================== */
+form button {
+    margin-top: 25px;
+    padding: 14px;
+    border-radius: 30px;
+    border: none;
+    background: #efeff1;
+    color: #201a3b;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+form button:hover {
+    background: #d82020;
+    color: white;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 480px) {
+    .checkout-container {
+        padding: 22px;
+    }
+
+    .checkout-container h1 {
+        font-size: 22px;
+    }
+}

@@ -1,0 +1,306 @@
+/* =======================
+   RESET
+======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =======================
+   BODY + FOOTER PAGE
+======================= */
+body {
+    background: #0f172a;
+    color: #e5e7eb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =======================
+   HEADER
+======================= */
+header {
+    background: #111;
+    padding: 15px 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.buscador input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+}
+
+.carrito-area {
+    font-size: 26px;
+    cursor: pointer;
+    position: relative;
+}
+
+.badge {
+    background: red;
+    color: #fff;
+    padding: 3px 8px;
+    border-radius: 50%;
+    font-size: 13px;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+}
+
+/* =======================
+   FILTROS
+======================= */
+.filtros-top {
+    display: flex;
+    justify-content: center;
+    margin: 25px 0;
+}
+
+.filtros-contenedor {
+    background: #fff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    display: flex;
+    gap: 12px;
+}
+
+/* =======================
+   MAIN
+======================= */
+main {
+    flex: 1;
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+/* =======================
+   CARD PRODUCTO
+======================= */
+.card {
+    background: #fff;
+    color: #111;
+    padding: 14px;
+    border-radius: 14px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .2);
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.cantidad-control {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.cantidad-control button {
+    background: #111;
+    color: #fff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-agregar {
+    background: #008f39;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* =======================
+   CARRITO LATERAL (DEXTER)
+======================= */
+.modal-carrito {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 420px;
+    height: 100vh;
+
+    background: #fff;
+    color: #111;
+
+    display: flex;
+    flex-direction: column;
+
+    box-shadow: -10px 0 30px rgba(0, 0, 0, .25);
+    transform: translateX(100%);
+    transition: transform .35s ease;
+    z-index: 99999;
+}
+
+.modal-carrito.activo {
+    transform: translateX(0);
+}
+
+/* CONTENEDOR */
+.carrito-box {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding-bottom: 24px;
+    /* aire inferior real */
+}
+
+/* HEADER CARRITO */
+.carrito-box h2 {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    font-size: 20px;
+}
+
+/* =======================
+   LISTA (SCROLL)
+======================= */
+.carrito-lista {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+/* ITEM */
+.carrito-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+/* INFO */
+.carrito-item p {
+    font-size: 14px;
+}
+
+/* CONTROLES */
+.carrito-controles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+
+.carrito-controles button {
+    background: #111;
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+/* PRECIO + ELIMINAR */
+.carrito-precio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-eliminar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    color: #999;
+}
+
+.btn-eliminar:hover {
+    background: #ffecec;
+    color: red;
+}
+
+/* =======================
+   FOOTER DEL CARRITO
+======================= */
+.resumen-pago {
+    border-top: 1px solid #ddd;
+    padding: 20px;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumen-pago p,
+.resumen-pago h3 {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* =======================
+   BOTONES CARRITO
+======================= */
+.finalizar,
+.vaciar,
+.cerrar-carrito {
+    width: 100%;
+    padding: 14px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+/* Principal */
+.finalizar {
+    background: #111;
+    color: #fff;
+    border: none;
+    font-weight: bold;
+}
+
+/* Secundario */
+.vaciar {
+    background: #111;
+    color: #fff;
+    border: 1px solid #ccc;
+}
+
+/* Terciario */
+.cerrar-carrito {
+    background: #111;
+    color: #fff;
+    border: 1px solid #ccc;
+}
+
+/* =======================
+   FOOTER PÁGINA
+======================= */
+footer {
+    background: #111;
+    color: #ccc;
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+}
