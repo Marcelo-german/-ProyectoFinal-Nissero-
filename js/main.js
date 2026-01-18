@@ -7,15 +7,12 @@ linkCSS.href = "css/style.css";
 document.head.appendChild(linkCSS);
 
 // ====================================================
-// SWEETALERT2
+// LIBRERÍAS EXTERNAS
 // ====================================================
 const sweetAlertScript = document.createElement("script");
 sweetAlertScript.src = "https://cdn.jsdelivr.net/npm/sweetalert2@11";
 document.head.appendChild(sweetAlertScript);
 
-// ====================================================
-// AOS
-// ====================================================
 const aosCSS = document.createElement("link");
 aosCSS.rel = "stylesheet";
 aosCSS.href = "https://unpkg.com/aos@2.3.1/dist/aos.css";
@@ -60,27 +57,34 @@ function actualizarContador() {
 actualizarContador();
 
 // ====================================================
-// FILTROS + MAIN
+// FILTROS PRO
 // ====================================================
 const filtrosTop = document.createElement("section");
 filtrosTop.className = "filtros-top";
+
 filtrosTop.innerHTML = `
-<div class="filtros-contenedor">
+<div class="filtros-contenedor filtros-pro">
   <input type="number" id="precioMin2" placeholder="Precio mínimo">
   <input type="number" id="precioMax2" placeholder="Precio máximo">
+
   <select id="categoria2">
     <option value="">Todas las categorías</option>
   </select>
-  <button id="btnFiltrar2">Filtrar</button>
+
+  <button id="btnFiltrar2">Aplicar</button>
+  <button id="btnResetFiltros">Reset</button>
 </div>
 `;
 document.body.appendChild(filtrosTop);
 
+// ====================================================
+// MAIN
+// ====================================================
 const main = document.createElement("main");
 document.body.appendChild(main);
 
 // ====================================================
-// FILTRO
+// FILTRADO
 // ====================================================
 function aplicarFiltros() {
   const texto = inputBuscar.value.toLowerCase();
@@ -100,10 +104,20 @@ function aplicarFiltros() {
 }
 
 inputBuscar.oninput = aplicarFiltros;
+precioMin2.oninput = aplicarFiltros;
+precioMax2.oninput = aplicarFiltros;
+categoria2.onchange = aplicarFiltros;
 btnFiltrar2.onclick = aplicarFiltros;
 
+btnResetFiltros.onclick = () => {
+  precioMin2.value = "";
+  precioMax2.value = "";
+  categoria2.value = "";
+  aplicarFiltros();
+};
+
 // ====================================================
-// RENDER PRODUCTOS
+// RENDER DE PRODUCTOS
 // ====================================================
 function renderProductos(lista) {
   main.innerHTML = "";
@@ -120,6 +134,7 @@ function renderProductos(lista) {
       <h3>${prod.nombre}</h3>
       <p class="precio">$${prod.precio}</p>
       <p>${prod.categoria}</p>
+      <p class="stock">Stock disponible: <b>${prod.stock}</b></p>
 
       <div class="cantidad-control">
         <button class="menos">-</button>
@@ -128,44 +143,77 @@ function renderProductos(lista) {
       </div>
 
       <button class="btn-agregar">Agregar al carrito</button>
+      <button class="btn-vaciar">Vaciar carrito</button>
     `;
 
     const span = card.querySelector(".cantidad");
+
+    // ➕
     card.querySelector(".mas").onclick = () => {
-      cantidad++;
-      span.textContent = cantidad;
+      if (cantidad < prod.stock) {
+        cantidad++;
+        span.textContent = cantidad;
+      } else {
+        Swal.fire("Stock máximo", "No hay más unidades", "info");
+      }
     };
+
+    // ➖
     card.querySelector(".menos").onclick = () => {
       if (cantidad > 0) cantidad--;
       span.textContent = cantidad;
     };
 
+    // 🛒 AGREGAR
     card.querySelector(".btn-agregar").onclick = () => {
       if (cantidad === 0) {
         Swal.fire("Cantidad inválida", "Elegí una cantidad", "warning");
         return;
       }
 
-      const existe = carrito.find((p) => p.id === prod.id);
-      existe
-        ? (existe.cantidad += cantidad)
-        : carrito.push({
-            id: prod.id,
-            nombre: prod.nombre,
-            precio: prod.precio,
-            cantidad,
-          });
+      const enCarrito = carrito.find((p) => p.id === prod.id);
+      const actual = enCarrito ? enCarrito.cantidad : 0;
+
+      if (cantidad + actual > prod.stock) {
+        Swal.fire("Stock insuficiente", "Supera el stock", "error");
+        return;
+      }
+
+      if (enCarrito) {
+        enCarrito.cantidad += cantidad;
+      } else {
+        carrito.push({
+          id: prod.id,
+          nombre: prod.nombre,
+          precio: prod.precio,
+          cantidad,
+        });
+      }
 
       guardar();
-      Swal.fire({
-        icon: "success",
-        title: "Producto agregado",
-        timer: 1000,
-        showConfirmButton: false,
-      });
-
       cantidad = 0;
       span.textContent = 0;
+    };
+
+    // 🧹 VACIAR DESDE LA CARD
+    card.querySelector(".btn-vaciar").onclick = () => {
+      if (carrito.length === 0) {
+        Swal.fire("Carrito vacío", "No hay productos", "info");
+        return;
+      }
+
+      Swal.fire({
+        title: "Vaciar carrito",
+        text: "¿Eliminar todos los productos del carrito?",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "Sí, vaciar",
+      }).then((r) => {
+        if (r.isConfirmed) {
+          carrito = [];
+          guardar();
+        }
+      });
     };
 
     main.appendChild(card);
@@ -187,17 +235,9 @@ function abrirCarrito() {
 }
 
 function cerrarCarrito() {
-  Swal.fire({
-    title: "Cerrar carrito",
-    text: "¿Querés cerrar el carrito?",
-    icon: "question",
-    showCancelButton: true,
-    confirmButtonText: "Sí, cerrar",
-    cancelButtonText: "Cancelar",
-  }).then((r) => {
-    if (r.isConfirmed) modal.classList.remove("activo");
-  });
+  modal.classList.remove("activo");
 }
+
 // ====================================================
 // RENDER CARRITO
 // ====================================================
@@ -210,27 +250,10 @@ function renderCarrito() {
 
       <div class="resumen-pago">
         <p>Subtotal: $<span id="subtotal">0</span></p>
-
-        <p>
-          Cupón:
-          <input id="inputCupon" placeholder="DESCUENTO10">
-          <button id="aplicarCupon">Aplicar</button>
-        </p>
-
-        <p>
-          Envío:
-          <select id="selectEnvio">
-            <option value="0">Gratis</option>
-            <option value="300">Estándar $300</option>
-            <option value="500">Express $500</option>
-          </select>
-        </p>
-
-        <h3>Total: $<span id="totalFinal">0</span></h3>
       </div>
 
       <button class="finalizar">Finalizar compra</button>
-      <button class="vaciar">Vaciar</button>
+      <button class="vaciar">Vaciar carrito</button>
       <button class="cerrar-carrito">Cerrar</button>
     </div>
   `;
@@ -241,11 +264,9 @@ function renderCarrito() {
     const row = document.createElement("div");
     row.className = "carrito-item";
 
-    // 👇 ITEM CON TACHO
     row.innerHTML = `
       <div>
         <p>${item.nombre}</p>
-
         <div class="carrito-controles">
           <button class="menos">-</button>
           <span>${item.cantidad}</span>
@@ -259,79 +280,34 @@ function renderCarrito() {
       </div>
     `;
 
-    // ➕ SUMAR
     row.querySelector(".mas").onclick = () => {
       item.cantidad++;
       guardar();
     };
 
-    // ➖ RESTAR
     row.querySelector(".menos").onclick = () => {
       item.cantidad > 1 ? item.cantidad-- : carrito.splice(i, 1);
       guardar();
     };
 
-    // 🗑️ ELIMINAR ITEM
     row.querySelector(".btn-eliminar").onclick = () => {
-      Swal.fire({
-        title: "Eliminar producto",
-        text: "¿Querés quitar este producto del carrito?",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonText: "Eliminar",
-        cancelButtonText: "Cancelar",
-      }).then((r) => {
-        if (r.isConfirmed) {
-          carrito.splice(i, 1);
-          guardar();
-        }
-      });
+      carrito.splice(i, 1);
+      guardar();
     };
 
     lista.appendChild(row);
   });
 
-  // TOTALES
-  actualizarTotales();
-
-  // EVENTOS FOOTER
-  selectEnvio.onchange = actualizarTotales;
-  aplicarCupon.onclick = actualizarTotales;
+  const subtotal = carrito.reduce((acc, p) => acc + p.precio * p.cantidad, 0);
+  document.getElementById("subtotal").textContent = subtotal;
 
   modal.querySelector(".vaciar").onclick = () => {
-    Swal.fire({
-      title: "Vaciar carrito",
-      text: "¿Eliminar todos los productos?",
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonText: "Vaciar",
-      cancelButtonText: "Cancelar",
-    }).then((r) => {
-      if (r.isConfirmed) {
-        carrito = [];
-        guardar();
-      }
-    });
+    carrito = [];
+    guardar();
   };
 
   modal.querySelector(".finalizar").onclick = finalizarCompra;
   modal.querySelector(".cerrar-carrito").onclick = cerrarCarrito;
-}
-
-// ====================================================
-// TOTALES
-// ====================================================
-function actualizarTotales() {
-  const subtotal = carrito.reduce((a, p) => a + p.precio * p.cantidad, 0);
-  const envio = Number(selectEnvio.value);
-  const codigo = inputCupon.value.trim().toUpperCase();
-  const descuento = codigo === "DESCUENTO10" ? Math.floor(subtotal * 0.1) : 0;
-
-  subtotalSpan = document.getElementById("subtotal");
-  totalSpan = document.getElementById("totalFinal");
-
-  subtotalSpan.textContent = subtotal;
-  totalSpan.textContent = subtotal - descuento + envio;
 }
 
 // ====================================================
@@ -344,22 +320,19 @@ function guardar() {
 }
 
 // ====================================================
-// FINALIZAR → CHECKOUT
+// FINALIZAR COMPRA
 // ====================================================
 function finalizarCompra() {
   Swal.fire({
     title: "Finalizar compra",
-    text: "¿Deseás continuar al checkout?",
+    text: "¿Deseás continuar?",
     icon: "question",
     showCancelButton: true,
-    confirmButtonText: "Sí, continuar",
-    cancelButtonText: "Cancelar",
+    confirmButtonText: "Sí",
   }).then((r) => {
-    if (!r.isConfirmed) return;
-
-    localStorage.setItem("checkout_carrito", JSON.stringify(carrito));
-    localStorage.setItem("checkout_total", totalFinal.textContent);
-    window.location.href = "checkout.html";
+    if (r.isConfirmed) {
+      window.location.href = "checkout.html";
+    }
   });
 }
 
