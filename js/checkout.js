@@ -1,11 +1,6 @@
-// ==================================================
-// CHECKOUT.JS
-// HTML 100% generado desde JavaScript
-// ==================================================
-
-// ==================================================
+//
 // CARGA DE CSS CHECKOUT
-// ==================================================
+//
 const linkCSS = document.createElement("link");
 linkCSS.rel = "stylesheet";
 linkCSS.href = "css/checkout.css";
